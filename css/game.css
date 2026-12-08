@@ -1,0 +1,186 @@
+/* Dragon Den game styles. Your teacher hands this file out: you do not type it.
+   css/style.css loads it with one line at the top: @import url("game.css"); */
+
+/* Click the Dragon Nest */
+#nest-img {
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+/* A smaller title so the longer nav fits in the header */
+header h1 {
+  font-size: 36px;
+}
+
+/* Buttons */
+button {
+  background-color: var(--gold);
+  color: var(--ink);
+  font-size: 18px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--leaf-green);
+  color: white;
+}
+
+/* Keep the nav tidy when it gets full */
+nav a {
+  white-space: nowrap;
+}
+
+/* The hatchery boxes */
+.hatch-box {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+#coins-text {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--dark-green);
+}
+
+/* The Egg Shop: six eggs in a grid that wraps (3 across on a laptop, 2 on a phone) */
+.egg-shop {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .egg-shop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.egg-card {
+  background-color: var(--cream);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.egg-card button {
+  margin-top: auto;
+}
+
+.egg-card h3 {
+  margin: 6px 0;
+}
+
+.odds {
+  font-size: 15px;
+  margin: 4px 0 10px 0;
+}
+
+/* The new dragon: the picture wears a frame in the color of its element (--frame comes from .fire, .water, .sky and .earth) */
+.fire, .water, .sky, .earth {
+  border-style: solid;
+  border-color: var(--frame);
+}
+
+#hatch-text {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* The one line story of the new dragon */
+#flavor-text {
+  font-style: italic;
+  min-height: 24px;
+  margin: 4px 0;
+}
+
+/* Quiz page */
+.quiz-box {
+  background-color: white;
+  border: 3px solid var(--leaf-green);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+#question {
+  font-size: 22px;
+}
+
+/* Module 2 Unit 2 styles (handed out: you do not type these) */
+/* The nest shakes while the mouse is on it */
+.wobble {
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+/* The egg shakes fast while it cracks */
+.cracking {
+  animation: shake 0.2s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* An egg card you can pay for glows gold */
+.can-buy {
+  box-shadow: 0 0 14px var(--gold);
+  outline: 3px solid var(--gold);
+}
+
+#clock, #helper-text, #greeting {
+  font-weight: bold;
+}
+
+#clock {
+  color: var(--cream);
+  font-size: 20px;
+  margin: 0;
+}
+
+#greeting {
+  text-align: center;
+  font-size: 22px;
+  color: var(--dark-green);
+}
+
+#my-dragons {
+  text-align: left;
+  display: inline-block;
+}
+
+#start-over {
+  display: block;
+  margin: 10px auto 0 auto;
+}
+
+.buy-upgrade {
+  display: block;
+  margin: 8px auto;
+}
+
+/* Badges are gray until you earn them */
+.badge {
+  display: inline-block;
+  padding: 8px 14px;
+  margin: 4px;
+  border-radius: 20px;
+  background-color: #dddddd;
+  color: #777777;
+}
+
+.badge.earned {
+  background-color: var(--gold);
+  color: var(--ink);
+  font-weight: bold;
+}
