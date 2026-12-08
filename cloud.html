@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Den</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/cloud-den.js" defer></script>
+</head>
+<body>
+  <header>
+    <img class="logo" src="img/logo.png" alt="Dragon Den logo">
+    <h1>Cloud Den</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="den.html">Den</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="hatchery.html">Hatchery</a>
+      <a href="collection.html">Collection</a>
+      <a href="cloud.html">Cloud Den</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hatch-box">
+      <h2>My Online Dragons</h2>
+      <p>These dragons live in my own database on the internet.</p>
+      <button id="refresh">Refresh</button>
+      <div id="all-dragons"></div>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Power Board</h2>
+      <div id="power-board"></div>
+      <h2>Elements and Rarity</h2>
+      <div id="types"></div>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Fire Dragons</h2>
+      <div id="fire"></div>
+      <h2>Epic and Legendary</h2>
+      <div id="rare"></div>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Top 3 Strongest</h2>
+      <div id="top3"></div>
+      <p id="count"></p>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Add a Dragon</h2>
+      <input id="new-name" type="text" placeholder="Dragon name">
+      <select id="new-element">
+        <option value="fire">Fire</option>
+        <option value="water">Water</option>
+        <option value="sky">Sky</option>
+        <option value="earth">Earth</option>
+      </select>
+      <select id="new-rarity">
+        <option value="common">Common</option>
+        <option value="rare">Rare</option>
+        <option value="epic">Epic</option>
+        <option value="legendary">Legendary</option>
+      </select>
+      <button id="add-button">Add</button>
+      <p id="add-message"></p>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Dragon Tools</h2>
+      <input id="pick-name" type="text" placeholder="Dragon name">
+      <button id="level-up">Level up</button>
+      <button id="release">Release</button>
+      <button id="reset-cloud">Reset to 12 dragons</button>
+      <p id="tool-message"></p>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Search</h2>
+      <select id="search-element">
+        <option value="fire">Fire</option>
+        <option value="water">Water</option>
+        <option value="sky">Sky</option>
+        <option value="earth">Earth</option>
+      </select>
+      <button id="search-button">Search</button>
+      <div id="search-results"></div>
+      <p id="found"></p>
+    </section>
+
+    <section class="hatch-box">
+      <h2>My Own Questions</h2>
+      <div id="mine1"></div>
+      <div id="mine2"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Codie</p>
+  </footer>
+</body>
+</html>

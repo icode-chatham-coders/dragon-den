@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragon Hatchery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/sql-asm.js" defer></script>
+  <script src="js/db.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/cloud.js" defer></script>
+  <script src="js/dragons.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <img class="logo" src="img/logo.png" alt="Dragon Den logo">
+    <h1>Dragon Hatchery</h1>
+    <p id="clock"></p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="den.html">Den</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="hatchery.html">Hatchery</a>
+      <a href="collection.html">Collection</a>
+      <a href="cloud.html">Cloud Den</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="greeting">Welcome back, dragon keeper!</p>
+
+    <section class="hatch-box">
+      <h2>The Dragon Nest</h2>
+      <p>Click the nest to earn coins!</p>
+      <img id="nest-img" src="img/cave.png" alt="The Dragon Nest, a cave full of gold" width="260">
+      <p id="coins-text">Coins: 0</p>
+      <p id="helper-text">Helper Imps: 1</p>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Egg Shop</h2>
+      <p>Buy an egg. Every egg hatches a random dragon!</p>
+      <div class="egg-shop">
+        <div class="egg-card">
+          <img src="img/egg.png" alt="A Nest Egg" width="90">
+          <h3>Nest Egg</h3>
+          <p class="odds">Common 75%, Rare 22%, Epic 3%</p>
+          <button class="buy-egg">Buy</button>
+        </div>
+        <div class="egg-card">
+          <img src="img/egg_spotted.png" alt="A Spotted Egg" width="90">
+          <h3>Spotted Egg</h3>
+          <p class="odds">Common 55%, Rare 35%, Epic 10%</p>
+          <button class="buy-egg">Buy</button>
+        </div>
+        <div class="egg-card">
+          <img src="img/egg_shiny.png" alt="A Shiny Egg" width="90">
+          <h3>Shiny Egg</h3>
+          <p class="odds">Common 35%, Rare 47%, Epic 18%</p>
+          <button class="buy-egg">Buy</button>
+        </div>
+        <div class="egg-card">
+          <img src="img/egg_crystal.png" alt="A Crystal Egg" width="90">
+          <h3>Crystal Egg</h3>
+          <p class="odds">Common 20%, Rare 45%, Epic 28%, Legendary 7%</p>
+          <button class="buy-egg">Buy</button>
+        </div>
+        <div class="egg-card">
+          <img src="img/egg_golden.png" alt="A Golden Egg" width="90">
+          <h3>Golden Egg</h3>
+          <p class="odds">Rare 50%, Epic 37%, Legendary 13%</p>
+          <button class="buy-egg">Buy</button>
+        </div>
+        <div class="egg-card">
+          <img src="img/egg_mythic.png" alt="A Mythic Egg" width="90">
+          <h3>Mythic Egg</h3>
+          <p class="odds">Epic 65%, Legendary 35%</p>
+          <button class="buy-egg">Buy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Upgrade Shop</h2>
+      <button class="buy-upgrade">Sharp Claws</button>
+      <button class="buy-upgrade">Helper Imp</button>
+      <button class="buy-upgrade">Lucky Charm</button>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Your New Dragon</h2>
+      <div id="hatch-frame">
+        <img id="hatch-img" src="img/egg.png" alt="Your new dragon" width="200">
+      </div>
+      <p id="flavor-text"></p>
+      <p id="hatch-text">Buy an egg to hatch a dragon!</p>
+    </section>
+
+    <section class="hatch-box">
+      <h2>My Dragons</h2>
+      <p id="dragon-count">You have 0 dragons.</p>
+      <ul id="my-dragons"></ul>
+      <button id="start-over">Start over</button>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Badges</h2>
+      <p class="badge" id="badge-first">First Hatch</p>
+      <p class="badge" id="badge-rich">100 Coins</p>
+      <p class="badge" id="badge-legend">Legendary Dragon</p>
+    </section>
+
+    <div id="shelf" hidden>
+      <img id="pic-egg" src="img/egg.png" alt="">
+      <img id="pic-egg_spotted" src="img/egg_spotted.png" alt="">
+      <img id="pic-egg_shiny" src="img/egg_shiny.png" alt="">
+      <img id="pic-egg_crystal" src="img/egg_crystal.png" alt="">
+      <img id="pic-egg_golden" src="img/egg_golden.png" alt="">
+      <img id="pic-egg_mythic" src="img/egg_mythic.png" alt="">
+      <img id="pic-Ember" src="img/fire1.png" alt="">
+      <img id="pic-Blaze" src="img/fire2.png" alt="">
+      <img id="pic-Cinder" src="img/fire3.png" alt="">
+      <img id="pic-Scorch" src="img/fire4.png" alt="">
+      <img id="pic-Inferno" src="img/fire5.png" alt="">
+      <img id="pic-Solaris" src="img/fire6.png" alt="">
+      <img id="pic-Splash" src="img/water1.png" alt="">
+      <img id="pic-Tide" src="img/water2.png" alt="">
+      <img id="pic-Ripple" src="img/water3.png" alt="">
+      <img id="pic-Coral" src="img/water4.png" alt="">
+      <img id="pic-Abyss" src="img/water5.png" alt="">
+      <img id="pic-Tsunami" src="img/water6.png" alt="">
+      <img id="pic-Gust" src="img/sky1.png" alt="">
+      <img id="pic-Puff" src="img/sky2.png" alt="">
+      <img id="pic-Zephyr" src="img/sky3.png" alt="">
+      <img id="pic-Sparky" src="img/sky4.png" alt="">
+      <img id="pic-Thunder" src="img/sky5.png" alt="">
+      <img id="pic-Aurora" src="img/sky6.png" alt="">
+      <img id="pic-Pebble" src="img/earth1.png" alt="">
+      <img id="pic-Mossy" src="img/earth2.png" alt="">
+      <img id="pic-Boulder" src="img/earth3.png" alt="">
+      <img id="pic-Thorn" src="img/earth4.png" alt="">
+      <img id="pic-Geode" src="img/earth5.png" alt="">
+      <img id="pic-Titan" src="img/earth6.png" alt="">
+    </div>
+  </main>
+
+  <footer>
+    <p>Made by Codie</p>
+  </footer>
+</body>
+</html>

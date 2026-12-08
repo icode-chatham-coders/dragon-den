@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragon Collection</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/sql-asm.js" defer></script>
+  <script src="js/db.js" defer></script>
+  <script src="js/collection.js" defer></script>
+</head>
+<body>
+  <header>
+    <img class="logo" src="img/logo.png" alt="Dragon Den logo">
+    <h1>Dragon Collection</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="den.html">Den</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="hatchery.html">Hatchery</a>
+      <a href="collection.html">Collection</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hatch-box">
+      <h2>All My Dragons</h2>
+      <div id="all-dragons"></div>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Power Board</h2>
+      <div id="power-board"></div>
+      <h2>Elements and Rarity</h2>
+      <div id="types"></div>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Fire Dragons</h2>
+      <div id="fire"></div>
+      <h2>Epic and Legendary</h2>
+      <div id="rare"></div>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Top 3 Strongest</h2>
+      <div id="top3"></div>
+      <p id="count"></p>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Dragon Tools</h2>
+      <button id="fire-festival">Fire Festival</button>
+      <button id="release">Release the newest dragon</button>
+      <button id="reset-db">Reset to 12 dragons</button>
+    </section>
+
+    <section class="hatch-box">
+      <h2>Search</h2>
+      <select id="search-element">
+        <option value="fire">Fire</option>
+        <option value="water">Water</option>
+        <option value="sky">Sky</option>
+        <option value="earth">Earth</option>
+      </select>
+      <button id="search-button">Search</button>
+      <div id="search-results"></div>
+      <p id="found"></p>
+    </section>
+
+    <section class="hatch-box">
+      <h2>My Own Queries</h2>
+      <div id="mine1"></div>
+      <div id="mine2"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Codie</p>
+  </footer>
+</body>
+</html>

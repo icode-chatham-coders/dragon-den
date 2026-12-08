@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dragon Toolkit</title>
+  <style>
+    body { background: #2b1b4d; color: white; font-family: Arial, sans-serif; padding: 12px; }
+    h1, h2 { color: #ffc857; }
+    section { background: #4a2f7a; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    a { color: #ffc857; }
+    button { font-size: 18px; padding: 8px 14px; border: none; border-radius: 10px; background: #ff9f1c; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="shelf" hidden>
+    <img id="pic-dragon" src="img/dragon.png" alt="">
+    <img id="pic-coin" src="img/coin.png" alt="">
+    <img id="pic-egg" src="img/egg.png" alt="">
+    <img id="pic-egg_spotted" src="img/egg_spotted.png" alt="">
+    <img id="pic-egg_shiny" src="img/egg_shiny.png" alt="">
+    <img id="pic-fire1" src="img/fire1.png" alt="">
+    <img id="pic-water1" src="img/water1.png" alt="">
+    <img id="pic-sky1" src="img/sky1.png" alt="">
+    <img id="pic-earth1" src="img/earth1.png" alt="">
+  </div>
+  <h1>Dragon Toolkit by Maya</h1>
+  <p><a href="index.html">Back to Dragon Den</a></p>
+
+  <section>
+    <h2>Level Up 1: Dragon Roar</h2>
+    <p>Open the Output panel to hear the roar!</p>
+  </section>
+  <script>
+    // Level Up 1: my first roar
+    console.log("RAWR! Dragon Toolkit is open.");
+    console.log("My dragon is Ember.");
+    console.log("Dragons love gold.");
+  </script>
+
+  <section>
+    <h2>Level Up 2: Name Tag</h2>
+    <p>Change babyPower, then Reload. Watch the Output.</p>
+  </section>
+  <script>
+    // Level Up 2: a baby dragon in boxes
+    const babyName = "Ember";
+    const babyElement = "fire";
+    let babyPower = 4;
+    console.log("Baby dragon: " + babyName);
+    console.log(babyName + " is a " + babyElement + " dragon.");
+    console.log("Power: " + babyPower);
+  </script>
+
+  <section>
+    <h2>Level Up 3: Egg Weigh-In</h2>
+    <p>Change eggWeight to 12, then to 2. Watch the Output.</p>
+  </section>
+  <script>
+    // Level Up 3: how heavy is the egg?
+    let eggWeight = 8;
+    if (eggWeight >= 10) {
+      console.log("Huge egg! A giant dragon is inside.");
+    } else if (eggWeight >= 5) {
+      console.log("Medium egg. A fire dragon is inside.");
+    } else {
+      console.log("Tiny egg. A baby sky dragon is inside.");
+    }
+  </script>
+
+  <section>
+    <h2>Level Up 4: Roar Machine</h2>
+    <p>One recipe, many roars. Watch the Output.</p>
+  </section>
+  <script>
+    // Level Up 4: two recipes
+    function roar(name) {
+      return name + " roars: RAWR!";
+    }
+    function teamPower(a, b) {
+      return a + b;
+    }
+    console.log(roar("Ember"));
+    console.log(roar("Splash"));
+    console.log("Team power: " + teamPower(7, 5));
+  </script>
+
+  <section>
+    <h2>Level Up 5: Wake the Dragon</h2>
+    <p><img id="caveBox" src="img/cave.png" width="150" alt="a dark cave"></p>
+    <p><button id="pokeButton">Poke the cave</button></p>
+    <p id="pokeCount">Pokes: 0</p>
+    <p id="pokeMessage">Shhh, the dragon sleeps.</p>
+  </section>
+  <script>
+    // Level Up 5: poke the cave 3 times
+    let caveBox = document.querySelector("#caveBox");
+    let pokeButton = document.querySelector("#pokeButton");
+    let pokeCount = document.querySelector("#pokeCount");
+    let pokeMessage = document.querySelector("#pokeMessage");
+    let pokes = 0;
+
+    pokeButton.addEventListener("click", function () {
+      pokes = pokes + 1;
+      pokeCount.textContent = "Pokes: " + pokes;
+      if (pokes === 3) {
+        caveBox.src = document.querySelector("#pic-dragon").src;
+        pokeMessage.textContent = "The dragon woke up! RAWR!";
+        pokeMessage.style.color = "orange";
+      }
+    });
+  </script>
+
+  <section>
+    <h2>Level Up 6: Dragon Gift Box</h2>
+    <p><img id="giftPic" src="img/coin.png" width="150" alt="a gold coin"></p>
+    <p><button id="giftButton">Open the gift box</button></p>
+    <p id="giftText">Press the button!</p>
+  </section>
+  <script>
+    // Level Up 6: a random gift from two lists
+    let giftNames = ["Gold Coin", "Nest Egg", "Spotted Egg", "Shiny Egg"];
+    let giftPics = ["coin", "egg", "egg_spotted", "egg_shiny"];
+
+    for (let i = 0; i < giftNames.length; i++) {
+      console.log("Gift " + (i + 1) + ": " + giftNames[i]);
+    }
+
+    let giftPic = document.querySelector("#giftPic");
+    let giftButton = document.querySelector("#giftButton");
+    let giftText = document.querySelector("#giftText");
+
+    giftButton.addEventListener("click", function () {
+      let spot = Math.floor(Math.random() * giftNames.length);
+      giftPic.src = document.querySelector("#pic-" + giftPics[spot]).src;
+      giftText.textContent = "You got: " + giftNames[spot];
+    });
+  </script>
+
+  <section>
+    <h2>Level Up 7: Secret Dragon</h2>
+    <p id="secretInfo"></p>
+    <p>
+      <button class="secretGuess">Fire</button>
+      <button class="secretGuess">Water</button>
+      <button class="secretGuess">Sky</button>
+      <button class="secretGuess">Earth</button>
+    </p>
+    <p><img id="secretPic" src="img/egg.png" width="150" alt="a hidden dragon"></p>
+    <p id="secretCount">Guesses: 0</p>
+    <p><button id="secretNew">New game</button></p>
+  </section>
+  <script>
+    // Level Up 7: guess the hidden dragon
+    let secretNames = ["Fire", "Water", "Sky", "Earth"];
+    let secretPics = ["fire1", "water1", "sky1", "earth1"];
+    let secretSpot = 0;
+    let secretGuesses = 0;
+
+    let secretButtons = document.querySelectorAll(".secretGuess");
+    let secretInfo = document.querySelector("#secretInfo");
+    let secretPic = document.querySelector("#secretPic");
+    let secretCount = document.querySelector("#secretCount");
+    let secretNew = document.querySelector("#secretNew");
+
+    function newSecret() {
+      secretSpot = Math.floor(Math.random() * secretNames.length);
+      secretGuesses = 0;
+      secretPic.src = document.querySelector("#pic-egg").src;
+      secretInfo.textContent = "A dragon is hiding. Guess which one!";
+      secretInfo.style.color = "white";
+      secretCount.textContent = "Guesses: 0";
+    }
+    newSecret();
+
+    for (let i = 0; i < secretButtons.length; i++) {
+      secretButtons[i].addEventListener("click", function () {
+        secretGuesses = secretGuesses + 1;
+        secretCount.textContent = "Guesses: " + secretGuesses;
+        if (i === secretSpot) {
+          secretPic.src = document.querySelector("#pic-" + secretPics[secretSpot]).src;
+          secretInfo.textContent = "Yes! It was the " + secretNames[secretSpot] + " Dragon!";
+          secretInfo.style.color = "gold";
+        } else {
+          secretInfo.textContent = "Not the " + secretNames[i] + " Dragon. Try again!";
+          secretInfo.style.color = "orange";
+        }
+      });
+    }
+
+    secretNew.addEventListener("click", function () {
+      newSecret();
+    });
+  </script>
+
+  <section>
+    <h2>Level Up 8: Dragon Trivia</h2>
+    <p id="triviaQ"></p>
+    <p><button id="triviaTrue">True</button> <button id="triviaFalse">False</button></p>
+    <p id="triviaScore">Score: 0</p>
+    <p id="triviaRank"></p>
+  </section>
+  <script>
+    // Level Up 8: three questions and a rank
+    let triviaQuestions = ["A Fire Dragon lives under the sea.", "Dragons in stories love gold.", "JavaScript and Java are the same."];
+    let triviaAnswers = [false, true, false];
+    let triviaCurrent = 0;
+    let triviaPoints = 0;
+
+    let triviaQ = document.querySelector("#triviaQ");
+    let triviaScore = document.querySelector("#triviaScore");
+    let triviaRank = document.querySelector("#triviaRank");
+    triviaQ.textContent = "Question 1: " + triviaQuestions[0];
+
+    function triviaCheck(choice) {
+      if (choice === triviaAnswers[triviaCurrent]) {
+        triviaPoints = triviaPoints + 1;
+      }
+      triviaScore.textContent = "Score: " + triviaPoints;
+      triviaCurrent = triviaCurrent + 1;
+      if (triviaCurrent < triviaQuestions.length) {
+        triviaQ.textContent = "Question " + (triviaCurrent + 1) + ": " + triviaQuestions[triviaCurrent];
+      } else {
+        triviaQ.textContent = "Quiz over!";
+        if (triviaPoints === 3) {
+          triviaRank.textContent = "Dragon Master!";
+        } else if (triviaPoints === 2) {
+          triviaRank.textContent = "Dragon Trainer!";
+        } else {
+          triviaRank.textContent = "Egg Beginner. Play again!";
+        }
+      }
+    }
+
+    document.querySelector("#triviaTrue").addEventListener("click", function () {
+      triviaCheck(true);
+    });
+    document.querySelector("#triviaFalse").addEventListener("click", function () {
+      triviaCheck(false);
+    });
+  </script>
+
+</body>
+</html>
